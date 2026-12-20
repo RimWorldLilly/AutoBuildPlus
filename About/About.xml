@@ -1,8 +1,8 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
   <name>AutoBuild Plus - Instant Construction</name>
-  <packageId>lilly.autobuildplus.instantconstruction</packageId>
   <author>Lilly</author>
+  <packageId>lilly.autobuildplus.instantconstruction</packageId>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
@@ -22,8 +22,67 @@
     <li>brrainz.harmony</li>
     <li>local.autobuild.rimworld</li>
   </loadAfter>
-  <description>Instantly completes the remaining construction work for AutoBuild projects, including walls, floors, buildings, and terrain. The AutoBuild update interval is configurable from 1 to 15 ticks in this mod's settings. Eligible construction projects are processed during the same update, and the per-update roof construction cap is removed. Requires the original AutoBuild mod.
+  <description>AutoBuild Plus - Instant Construction
 
-AutoBuild의 벽, 바닥, 건물, 지형 등 모든 자동 건설 작업에서 남은 작업량을 즉시 완료합니다. 모드 설정에서 AutoBuild 갱신 간격을 1~15틱으로 조절할 수 있으며, 한 번의 갱신에서 건설 가능한 대상을 모두 처리합니다. 한 번의 처리 주기당 지붕 건설량 제한도 제거합니다. 원본 AutoBuild 모드가 필요합니다.</description>
-  <modVersion>1.0.33</modVersion>
+[한국어]
+원본 AutoBuild의 자동 건설 처리 방식을 확장하는 추가 모드입니다. 원본 AutoBuild를 대체하지 않으며, AutoBuild가 정상적으로 처리할 수 있는 건설 프로젝트의 남은 작업량을 즉시 완료하도록 변경합니다.
+
+주요 기능:
+• 건설 작업 즉시 완료: AutoBuild가 건설 프레임(Frame)을 처리할 때 남은 건설 작업량을 한 번에 충족시켜 건설을 즉시 완료합니다. 원본 AutoBuild가 담당하는 건물, 구조물, 바닥 및 지형 건설에 적용됩니다.
+• 건설 갱신 주기 설정: 모드 설정에서 AutoBuild의 갱신 간격을 1~15틱으로 조절할 수 있습니다. 기본값은 1틱이며, 1틱은 매 게임 틱마다 갱신하고 15틱은 원본 AutoBuild의 기본 간격입니다. 설정은 저장되어 다음 게임 실행에도 유지됩니다.
+• 한 주기 내 여러 프로젝트 처리: 한 번의 갱신에서 처리할 수 있는 건설 프로젝트를 반복해서 확인하고, 가능한 대상을 연속으로 처리합니다. 긴급 지정된 프로젝트를 먼저 처리하는 원본 우선순위도 유지합니다.
+• 지붕 건설량 제한 제거: 원본 AutoBuild는 한 번의 처리 주기에 지붕을 최대 8칸까지만 건설합니다. 이 모드는 해당 상한을 제거해, 원본의 건설 가능 조건을 만족하는 지붕 지정 구역을 한 주기에 더 많이 처리할 수 있게 합니다.
+• 기본 중단 조건 및 건설 조건 유지: 원본 AutoBuild의 수동 일시정지와 습격 중 일시정지 설정을 따릅니다. 자재 부족, 건설 위치의 장애물, 지붕 지지 조건 등 원본에서 확인하는 작업 조건을 무시하거나 자동으로 충족시키지는 않습니다.
+
+사용 방법:
+1. Harmony와 원본 AutoBuild를 먼저 설치하고 활성화합니다.
+2. AutoBuild Plus를 활성화합니다. 모드 목록에서 원본 AutoBuild 뒤에 로드되도록 설정됩니다.
+3. 게임 내 모드 설정에서 “AutoBuild Plus”를 열고 건설 갱신 주기를 조절합니다.
+4. 기본값 복원 버튼을 누르면 갱신 주기가 1틱으로 돌아갑니다.
+
+중요 사항:
+• 이 모드는 독립적으로 자동 건설을 수행하지 않습니다. 자동 건설 프로젝트 관리, 자재 공급, 장애물 처리 등은 원본 AutoBuild가 담당합니다.
+• 이 모드는 건설 프레임의 남은 작업량을 즉시 완료하는 것이므로, AutoBuild가 프로젝트를 처리할 수 없는 상태라면 건설도 시작되거나 완료되지 않습니다.
+• 원본 AutoBuild의 내부 코드가 크게 변경되어 패치 대상 명령을 정확히 찾을 수 없으면, 해당 갱신 간격/일괄 처리 또는 지붕 상한 패치는 안전을 위해 적용되지 않고 원본 동작을 유지합니다. 관련 오류가 로그에 기록될 수 있습니다.
+
+지원 버전: RimWorld 1.7
+필수 모드: Harmony, 원본 AutoBuild
+제작 및 유지보수: Lilly
+
+원본 모드:
+AutoBuild by C44
+https://steamcommunity.com/sharedfiles/filedetails/?id=3841214579
+
+[English]
+An add-on that extends the construction processing of the original AutoBuild mod. It does not replace AutoBuild. Instead, it changes how AutoBuild advances eligible construction frames so their remaining construction work is completed immediately.
+
+Features:
+• Instant construction: When AutoBuild advances a construction frame, this mod supplies enough work to finish its remaining construction progress immediately. This applies to the buildings, structures, floors, and terrain projects handled by the original AutoBuild.
+• Configurable update interval: Choose an AutoBuild update interval from 1 to 15 game ticks in this mod's settings. The default is 1 tick, which updates every game tick; 15 ticks matches the original AutoBuild interval. The selected value is saved between game sessions.
+• Batch processing: During an update, the mod repeatedly advances eligible construction projects instead of stopping after the first project. AutoBuild's urgent-project priority is preserved.
+• Removes the roof construction cap: Original AutoBuild builds up to 8 roof cells per update. This add-on removes that limit so all roof-designated cells that pass AutoBuild's normal construction checks can be handled during the same update.
+• Preserves original restrictions: AutoBuild's manual pause and raid-pause settings are respected. This mod does not bypass missing materials, blocking objects, roof support requirements, or other conditions that prevent the original AutoBuild from working on a project.
+
+How to use:
+1. Install and enable Harmony and the original AutoBuild mod.
+2. Enable AutoBuild Plus. It is configured to load after the original AutoBuild.
+3. Open the in-game mod settings category “AutoBuild Plus” and adjust the construction update interval.
+4. Use “Reset to default” to restore the interval to 1 tick.
+
+Important:
+• This is not a standalone automatic construction mod. The original AutoBuild remains responsible for managing projects, supplying materials, and handling obstacles.
+• Construction can only be completed instantly after AutoBuild is able to process the project. Projects blocked by the original mod's conditions will remain pending.
+• If a future AutoBuild update changes the internal instructions targeted by the patches, the affected update-interval/batch or roof-cap patch is skipped when its expected code pattern cannot be identified safely. The original behavior is retained for that patch, and a message may be written to the log.
+
+Supported version: RimWorld 1.7
+Required mods: Harmony and the original AutoBuild
+Created and maintained by: Lilly
+
+Original mod:
+AutoBuild by C44
+https://steamcommunity.com/sharedfiles/filedetails/?id=3841214579
+
+Source code:
+https://github.com/RimWorldLilly/AutoBuildPlus</description>
+  <modVersion>1.0.35</modVersion>
 </ModMetaData>
