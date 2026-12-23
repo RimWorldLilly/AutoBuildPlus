@@ -34,6 +34,21 @@ namespace AutoBuildInstantConstruction
             }
         }
 
+        internal static bool InstantConstructionEnabled
+        {
+            get { return CurrentSettings == null || CurrentSettings.instantConstructionEnabled; }
+        }
+
+        internal static bool BatchProcessingEnabled
+        {
+            get { return CurrentSettings == null || CurrentSettings.batchProcessingEnabled; }
+        }
+
+        internal static bool UnlimitedRoofConstructionEnabled
+        {
+            get { return CurrentSettings == null || CurrentSettings.unlimitedRoofConstructionEnabled; }
+        }
+
         public AutoBuildPlusMod(ModContentPack content) : base(content)
         {
             CurrentSettings = GetSettings<AutoBuildPlusSettings>();
@@ -44,24 +59,38 @@ namespace AutoBuildInstantConstruction
             return "AutoBuild Plus";
         }
 
+        private string updateIntervalBuffer = "1";
+
         public override void DoSettingsWindowContents(Rect inRect)
         {
+            if (CurrentSettings == null)
+                return;
+
             Listing_Standard listing = new Listing_Standard();
             listing.Begin(inRect);
 
+            listing.Label("기능 설정 / Feature switches");
+            listing.CheckboxLabeled("건설 작업 즉시 완료 / Instant construction", ref CurrentSettings.instantConstructionEnabled);
+            listing.CheckboxLabeled("한 번의 갱신에서 여러 프로젝트 처리 / Batch processing", ref CurrentSettings.batchProcessingEnabled);
+            listing.CheckboxLabeled("지붕 건설량 제한 해제 / Remove roof construction limit", ref CurrentSettings.unlimitedRoofConstructionEnabled);
+
+            listing.GapLine();
             listing.Label("건설 갱신 주기 / Update interval: " + UpdateInterval + " ticks");
-            float interval = listing.Slider(UpdateInterval, 1f, 15f);
-            if (CurrentSettings != null)
-                CurrentSettings.updateInterval = Math.Max(1, Math.Min(15, Mathf.RoundToInt(interval)));
+            int interval = UpdateInterval;
+            interval = Mathf.RoundToInt(listing.Slider(interval, 1f, 15f));
+            listing.Label("숫자 직접 입력 / Enter a value directly");
+            listing.TextFieldNumeric(ref interval, ref updateIntervalBuffer);
+            interval = Math.Max(1, Math.Min(15, interval));
+            CurrentSettings.updateInterval = interval;
 
-            listing.Gap(8f);
-            listing.Label("1틱은 매 게임 틱마다 갱신하고, 15틱은 원본 AutoBuild의 기본 간격입니다.");
-            listing.Label("Each update processes all eligible construction projects on the map.");
+            listing.Gap(6f);
+            listing.Label("1틱은 매 틱 갱신, 15틱은 원본 AutoBuild의 기본 간격입니다.");
+            listing.Label("The update interval is independent from the three feature switches.");
 
-            if (listing.ButtonText("기본값 복원 / Reset to default"))
+            if (listing.ButtonText("기본값 복원 / Reset to defaults"))
             {
-                if (CurrentSettings != null)
-                    CurrentSettings.updateInterval = 1;
+                CurrentSettings.ResetDefaults();
+                updateIntervalBuffer = "1";
             }
 
             listing.End();
@@ -96,7 +125,7 @@ namespace AutoBuildInstantConstruction
 
         private static void Prefix(Frame frame, ref float work)
         {
-            if (frame == null)
+            if (!AutoBuildPlusMod.InstantConstructionEnabled || frame == null)
                 return;
 
             float remainingWork = Math.Max(0f, frame.WorkToBuild - frame.workDone);
@@ -217,7 +246,8 @@ namespace AutoBuildInstantConstruction
         // the next call can advance a different item. Restore priorities at the end.
         private static void Postfix(object __instance)
         {
-            if (transpilerState != 1 || __instance == null)
+            if (!AutoBuildPlusMod.BatchProcessingEnabled ||
+                transpilerState != 1 || __instance == null)
                 return;
 
             try
@@ -466,9 +496,17 @@ namespace AutoBuildInstantConstruction
                 return codes;
             }
 
-            codes[matchIndex].opcode = OpCodes.Ldc_I4;
-            codes[matchIndex].operand = int.MaxValue;
+            MethodInfo roofLimitGetter = AccessTools.Method(
+                typeof(RemoveRoofConstructionCapPatch),
+                nameof(GetRoofConstructionLimit));
+            codes[matchIndex].opcode = OpCodes.Call;
+            codes[matchIndex].operand = roofLimitGetter;
             return codes;
+        }
+
+        private static int GetRoofConstructionLimit()
+        {
+            return AutoBuildPlusMod.UnlimitedRoofConstructionEnabled ? int.MaxValue : 8;
         }
     }
 }
