@@ -1,4 +1,5 @@
-v1.1.39
+v1.1.40
+- [빌드] GitHub Actions에서 .NET 10 Release DLL 빌드 및 Assemblies 자동 반영
 - [빌드] GitHub Actions Windows/.NET 10 Release 빌드 및 Assemblies DLL 자동 반영 워크플로 추가
 
 v1.1.38
@@ -54,3 +55,4 @@ v1.0.1
 ----------------------------------------
 
 v1.0.0
+
