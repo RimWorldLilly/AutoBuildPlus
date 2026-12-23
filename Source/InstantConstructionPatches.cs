@@ -52,6 +52,7 @@ namespace AutoBuildInstantConstruction
         public AutoBuildPlusMod(ModContentPack content) : base(content)
         {
             CurrentSettings = GetSettings<AutoBuildPlusSettings>();
+            updateIntervalBuffer = UpdateInterval.ToString();
         }
 
         public override string SettingsCategory()
@@ -77,7 +78,12 @@ namespace AutoBuildInstantConstruction
             listing.GapLine();
             listing.Label("건설 갱신 주기 / Update interval: " + UpdateInterval + " ticks");
             int interval = UpdateInterval;
-            interval = Mathf.RoundToInt(listing.Slider(interval, 1f, 15f));
+            int sliderInterval = Mathf.RoundToInt(listing.Slider(interval, 1f, 15f));
+            if (sliderInterval != interval)
+            {
+                interval = sliderInterval;
+                updateIntervalBuffer = interval.ToString();
+            }
             listing.Label("숫자 직접 입력 / Enter a value directly");
             listing.TextFieldNumeric(ref interval, ref updateIntervalBuffer);
             interval = Math.Max(1, Math.Min(15, interval));
