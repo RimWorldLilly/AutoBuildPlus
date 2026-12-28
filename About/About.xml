@@ -23,28 +23,32 @@
     <li>local.autobuild.rimworld</li>
   </loadAfter>
   <description>[한국어]
-AutoBuild Plus는 원본 AutoBuild 모드를 확장해 건설 처리 방식을 선택적으로 빠르게 만드는 애드온입니다. 원본 AutoBuild를 대체하지 않으며, 프로젝트 선택·재료 공급·건설 조건 검사는 원본 모드가 담당합니다.
+AutoBuild Plus는 C44의 AutoBuild를 확장해 자동 건설의 처리 속도와 프로젝트 처리량을 조정합니다. 건설 대상 선택, 재료 공급 및 건설 가능 여부 확인은 원본 AutoBuild가 계속 담당합니다.
 
-[주요 기능 및 설정]
-• 건설 즉시 완료: AutoBuild가 처리하는 대상 프레임의 남은 작업량을 즉시 완료합니다.
-• 일괄 처리: 한 번의 AutoBuild 갱신에서 첫 프로젝트만 처리하는 대신 조건에 맞는 여러 프로젝트를 연속 처리합니다. 긴급 프로젝트 우선순위와 원본의 일시정지·습격 중지 검사를 유지합니다.
-• 지붕 건설 제한 해제: AutoBuild의 갱신당 지붕 건설량 기본 제한인 8칸을 제거합니다. 끄면 원래 제한을 복구합니다.
-• 갱신 간격: 1~15틱 범위에서 설정하며 기본값은 1틱입니다. 슬라이더 또는 숫자 입력을 사용할 수 있습니다.
-• 네 설정은 모드 설정에 저장되며 기본값 복원을 지원합니다. 기능 스위치는 서로 독립적으로 작동합니다.
+[사용 방법]
+1. C44 AutoBuild와 Harmony를 설치하고 이 모드를 원본 AutoBuild 뒤에 로드합니다.
+2. 옵션 > 모드 설정 > AutoBuild Plus를 엽니다.
+3. **Instant construction**으로 AutoBuild가 처리하는 건설 프레임의 남은 작업을 즉시 완료할지, **Batch processing**으로 한 번의 갱신에서 여러 프로젝트를 처리할지 각각 선택합니다.
+4. **Remove roof construction limit**을 켜면 원본 AutoBuild의 갱신당 지붕 건설 8칸 제한을 제거합니다.
+5. **Update interval**에서 갱신 간격을 1~15틱으로 조절합니다. 기본값은 1틱이며, 기본값 복원 버튼으로 설정을 초기화할 수 있습니다.
 
-[의존성 및 제한]
-RimWorld 1.7, Harmony 3.0 및 C44의 원본 AutoBuild가 필요합니다. 단독으로 건설 프로젝트를 선택하거나 재료·배치 조건을 처리하지 않습니다. 갱신 간격 및 지붕 제한 Transpiler는 예상 IL 패턴이 정확히 하나일 때만 적용하며, 패턴이 달라지면 모호한 코드를 수정하지 않고 진단 로그를 남기며 해당 패치를 적용하지 않습니다.
+[적용 범위 및 제한]
+네 설정은 서로 독립적입니다. 재료 부족, 막힌 셀, 지붕 지지 조건, 수동 일시정지 및 습격 중지 조건을 우회하지 않습니다. RimWorld 1.7, Harmony 3.0 및 C44 AutoBuild가 필요합니다.
 
 [English]
-An add-on for C44's AutoBuild. It provides independent switches for instant construction, processing multiple eligible projects per update, removing AutoBuild's eight-roof-cells-per-update limit, and configuring a 1–15 tick update interval (default 1). AutoBuild still handles project selection, materials, and construction validation. Requires RimWorld 1.7, Harmony 3.0, and the original AutoBuild mod. IL patches fail closed if their expected instruction pattern is not unique.
+AutoBuild Plus extends C44's AutoBuild with optional faster construction and multi-project processing. The original AutoBuild continues to select projects, supply materials, and validate construction conditions.
 
-Original mod:
-https://steamcommunity.com/sharedfiles/filedetails/?id=3841214579
+[How to use]
+1. Install C44 AutoBuild and Harmony, then load this add-on after the original AutoBuild.
+2. Open **Options > Mod Settings > AutoBuild Plus**.
+3. Toggle **Instant construction** to complete remaining work on eligible frames and **Batch processing** to process multiple eligible projects in one update.
+4. Enable **Remove roof construction limit** to remove AutoBuild's original limit of eight roof cells per update.
+5. Set **Update interval** from 1 to 15 ticks. The default is 1 tick. Use Reset to defaults to restore the initial values.
 
-More details:
-https://github.com/RimWorldLilly/AutoBuildPlus#readme
+[Scope and requirements]
+The four settings work independently. The add-on does not bypass missing materials, blocked cells, roof-support checks, manual pause, or raid-pause conditions. Requires RimWorld 1.7, Harmony 3.0, and C44 AutoBuild.
 
-Source code:
-https://github.com/RimWorldLilly/AutoBuildPlus</description>
-  <modVersion IgnoreIfNoMatchingField="True">1.1.44</modVersion>
+[More details]
+https://github.com/RimWorldLilly/AutoBuildPlus#readme</description>
+  <modVersion IgnoreIfNoMatchingField="True">1.1.47</modVersion>
 </ModMetaData>
