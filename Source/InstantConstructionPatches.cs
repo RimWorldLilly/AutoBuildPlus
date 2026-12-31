@@ -106,7 +106,7 @@ namespace AutoBuildInstantConstruction
             listing.GapLine();
             listing.Label("지붕 갱신당 처리 한도 / Roof cells processed per update when the unlimited option is off");
             int roofLimit = AutoBuildPlusMod.RoofConstructionLimit;
-            int sliderRoofLimit = Mathf.RoundToInt(listing.Slider(roofLimit, 1f, 1000f));
+            int sliderRoofLimit = Mathf.RoundToInt(listing.Slider(roofLimit, 1f, 10000f));
             if (sliderRoofLimit != roofLimit)
             {
                 roofLimit = sliderRoofLimit;
