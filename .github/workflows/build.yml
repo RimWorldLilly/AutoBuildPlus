@@ -91,7 +91,7 @@ jobs:
 
           $aboutPath = "About/About.xml"
           $about = [System.IO.File]::ReadAllText($aboutPath)
-          $versionPattern = '(<modVersion>)(\d+)\.(\d+)\.(\d+)(</modVersion>)'
+          $versionPattern = '(<modVersion\b[^>]*>)(\d+)\.(\d+)\.(\d+)(</modVersion>)'
           $versionMatch = [regex]::Match($about, $versionPattern)
           if (-not $versionMatch.Success) {
             throw "Could not find the three-part modVersion in About/About.xml."
