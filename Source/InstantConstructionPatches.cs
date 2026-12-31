@@ -49,10 +49,20 @@ namespace AutoBuildInstantConstruction
             get { return CurrentSettings == null || CurrentSettings.unlimitedRoofConstructionEnabled; }
         }
 
+        internal static int RoofConstructionLimit
+        {
+            get
+            {
+                int value = CurrentSettings == null ? 8 : CurrentSettings.roofConstructionLimit;
+                return Math.Max(1, Math.Min(10000, value));
+            }
+        }
+
         public AutoBuildPlusMod(ModContentPack content) : base(content)
         {
             CurrentSettings = GetSettings<AutoBuildPlusSettings>();
             updateIntervalBuffer = UpdateInterval.ToString();
+            roofConstructionLimitBuffer = RoofConstructionLimit.ToString();
         }
 
         public override string SettingsCategory()
@@ -61,6 +71,7 @@ namespace AutoBuildInstantConstruction
         }
 
         private string updateIntervalBuffer = "1";
+        private string roofConstructionLimitBuffer = "8";
 
         public override void DoSettingsWindowContents(Rect inRect)
         {
@@ -92,11 +103,26 @@ namespace AutoBuildInstantConstruction
             listing.Gap(6f);
             listing.Label("1틱은 매 틱 갱신, 15틱은 원본 AutoBuild의 기본 간격입니다.");
             listing.Label("The update interval is independent from the three feature switches.");
+            listing.GapLine();
+            listing.Label("지붕 갱신당 처리 한도 / Roof cells processed per update when the unlimited option is off");
+            int roofLimit = AutoBuildPlusMod.RoofConstructionLimit;
+            int sliderRoofLimit = Mathf.RoundToInt(listing.Slider(roofLimit, 1f, 1000f));
+            if (sliderRoofLimit != roofLimit)
+            {
+                roofLimit = sliderRoofLimit;
+                roofConstructionLimitBuffer = roofLimit.ToString();
+            }
+            listing.Label("숫자 직접 입력 / Enter a value directly (1-10,000)");
+            listing.TextFieldNumeric(ref roofLimit, ref roofConstructionLimitBuffer);
+            roofLimit = Math.Max(1, Math.Min(10000, roofLimit));
+            CurrentSettings.roofConstructionLimit = roofLimit;
+
 
             if (listing.ButtonText("기본값 복원 / Reset to defaults"))
             {
                 CurrentSettings.ResetDefaults();
                 updateIntervalBuffer = "1";
+                roofConstructionLimitBuffer = "8";
             }
 
             listing.End();
@@ -512,7 +538,9 @@ namespace AutoBuildInstantConstruction
 
         private static int GetRoofConstructionLimit()
         {
-            return AutoBuildPlusMod.UnlimitedRoofConstructionEnabled ? int.MaxValue : 8;
+            return AutoBuildPlusMod.UnlimitedRoofConstructionEnabled
+                ? int.MaxValue
+                : AutoBuildPlusMod.RoofConstructionLimit;
         }
     }
 }
