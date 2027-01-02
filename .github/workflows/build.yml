@@ -21,7 +21,6 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Check out mod repository
-        if: github.event_name != 'push' || steps.build_check.outputs.should_build == 'true'
         uses: actions/checkout@v6
         with:
           fetch-depth: 0
